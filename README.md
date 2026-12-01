@@ -554,7 +554,7 @@ fix in it.
 Daily, on a schedule: the whole suite re-runs against `main` and `Release` — the
 container lines, the macOS jobs and the Windows job — so a packaging regression
 surfaces within a day rather than at the next release. The
-`cron` field reads `0 20 * * *`, but the field is not when the runs start:
+`cron` field reads `0 19 * * *`, but the field is not when the runs start:
 GitHub's scheduler has no timezone setting and launches scheduled runs hours
 after the trigger it was given. That lateness is stable per cron value but not
 derivable from it (four runs measured: 3h20m to 5h41m late), so the field is
