@@ -214,11 +214,11 @@ key in the release key's place, which must be refused. The daily key is the
 right wrong key — it is public, it signs the daily build, and a consumer who went
 looking could find it — where a key nobody could obtain would prove less.
 
-The five versions are `3.21`, `3.22`, `3.23`, `3.24` and `edge`: one row per
-Alpine release, and the same five rows in each of the three stages. `alpine:latest`,
+The versions are `3.22`, `3.23`, `3.24`, `3.25` and `edge`: one row per
+Alpine release, and the same rows in each of the three stages. `alpine:latest`,
 which the daily line tests, is deliberately not one of them — a published
 repository has to name the release it serves, which is the same reason the other
-matrices carry concrete versions. `3.24` is what `latest` currently is, and it is
+matrices carry concrete versions. `3.25` is what `latest` currently is, and it is
 listed beside the others so that the name in the path stays put when the floating
 tag moves on.
 

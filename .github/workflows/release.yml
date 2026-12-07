@@ -310,10 +310,10 @@ jobs:
   # rotating means generating a new name and asking every consumer to delete the
   # old file by hand.
   #
-  # The five versions are the ones this line publishes for. `alpine:latest`,
+  # The versions below are the ones this line publishes for. `alpine:latest`,
   # which the daily line tests, is not one of them: a published repository has to
   # name the release it serves, which is the same reason the matrices above carry
-  # concrete versions. `alpine:3.24` is the version `alpine:latest` currently
+  # concrete versions. `alpine:3.25` is the version `alpine:latest` currently
   # is; it is listed beside the others so that the name in the path stays put
   # when the floating tag moves on.
   pack-apk:
@@ -327,10 +327,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { version: 3.21, image: "alpine:3.21" }
           - { version: 3.22, image: "alpine:3.22" }
           - { version: 3.23, image: "alpine:3.23" }
           - { version: 3.24, image: "alpine:3.24" }
+          - { version: 3.25, image: "alpine:3.25" }
           - { version: edge, image: "alpine:edge" }
     steps:
       # Same reason as the daily line: this image ships busybox ash and this file
@@ -372,10 +372,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { version: 3.21, image: "alpine:3.21" }
           - { version: 3.22, image: "alpine:3.22" }
           - { version: 3.23, image: "alpine:3.23" }
           - { version: 3.24, image: "alpine:3.24" }
+          - { version: 3.25, image: "alpine:3.25" }
           - { version: edge, image: "alpine:edge" }
     steps:
       - name: Install bash
@@ -411,10 +411,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { version: 3.21, image: "alpine:3.21" }
           - { version: 3.22, image: "alpine:3.22" }
           - { version: 3.23, image: "alpine:3.23" }
           - { version: 3.24, image: "alpine:3.24" }
+          - { version: 3.25, image: "alpine:3.25" }
           - { version: edge, image: "alpine:edge" }
     steps:
       - name: Install bash
@@ -1236,10 +1236,10 @@ jobs:
           # over the network, and the negative half is the one that has teeth on
           # this line, since there is no keyring source and therefore no other
           # place the "only the release key is trusted" claim could be read.
-          - { line: alpine,  fmt: apk, version: 3.21,     image: "alpine:3.21",              consumer: apk }
           - { line: alpine,  fmt: apk, version: 3.22,     image: "alpine:3.22",              consumer: apk }
           - { line: alpine,  fmt: apk, version: 3.23,     image: "alpine:3.23",              consumer: apk }
           - { line: alpine,  fmt: apk, version: 3.24,     image: "alpine:3.24",              consumer: apk }
+          - { line: alpine,  fmt: apk, version: 3.25,     image: "alpine:3.25",              consumer: apk }
           - { line: alpine,  fmt: apk, version: edge,     image: "alpine:edge",              consumer: apk }
     steps:
       # This file declares bash as the shell for every `run:` step, and the

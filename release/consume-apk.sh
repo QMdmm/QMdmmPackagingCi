@@ -15,7 +15,7 @@
 #
 #   env: PAGES        site root
 #        LINE         distribution line, alpine
-#        VERSION      the Alpine release, e.g. 3.21 - the repository's address
+#        VERSION      the Alpine release, e.g. 3.25 - the repository's address
 #        EXPECT_SHA   the publish this consumer insists on seeing
 #        PACKAGER_KEY the release key's name (a NAME, not a secret)
 #        PKGS         optional: stage A's out/ dir, for the version check
@@ -114,11 +114,11 @@ echo "  the other key, $(basename "$daily"): $daily_der  (a different key)"
 # The index apk itself fetched, after verifying its signature. Two readings below
 # come out of this and neither takes a CLI shape from apk: `apk list`, `apk
 # search` and `apk info -e` all moved between apk-tools 2 and apk-tools 3, and
-# this matrix spans 3.21 through edge - apk-tools 3 arrived inside that range -
-# so a reading that quietly returns nothing on one generation is a cell that
-# certifies nothing there. One deliberate exception: python is not assumed, so
-# the cache file is found by asking which cached index carries these packages
-# rather than by predicting the hash apk names it with.
+# this matrix straddles that move - 3.22 still ships apk-tools 2.14, while 3.23
+# and later ship apk-tools 3 - so a reading that quietly returns nothing on one
+# generation is a cell that certifies nothing there. One deliberate exception:
+# python is not assumed, so the cache file is found by asking which cached index
+# carries these packages rather than by predicting the hash apk names it with.
 #
 # `P:`/`V:` are the index format's own field names and are the same on both
 # generations.
