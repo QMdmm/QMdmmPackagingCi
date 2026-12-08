@@ -63,11 +63,14 @@ and the three recipe files have to say one version, because `pkgver` here is rea
 by nothing else in the harness and a release dispatched with them apart would
 publish packages of two versions in one repository with every stage green.
 
-## Environment facts (v3.24, x86_64)
+## Environment facts (v3.25, x86_64)
 
-- Base: Alpine **v3.24**, Qt **6.11.1-r0**, cmake 4.2.3, abuild 3.17.0-r0,
-  gcc 15.2.0. If a container job bootstraps from a minirootfs tarball instead of
-  an image tag, pin the version: `releases/x86_64/alpine-minirootfs-3.24.1-x86_64.tar.gz`
+- Base: Alpine **v3.25**, Qt **6.12.0-r0**, cmake 4.3.4-r0, abuild 3.18.0-r0,
+  gcc 15.2.0-r9 — the versions the stage A container of the 2026-12-08 daily run
+  resolved, having pulled `alpine:latest` while that tag pointed at v3.25.
+  If a container job bootstraps from a minirootfs tarball instead of an
+  image tag, pin the version:
+  `releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz`
   — the `releases/latest/` path is **404** on every mirror tried.
 - `lrelease` (Qt6 LinguistTools, needed by `qt6_add_translations`) ships in
   **qt6-qttools**: `/usr/bin/lrelease6` + `/usr/lib/qt6/bin/lrelease`. No
