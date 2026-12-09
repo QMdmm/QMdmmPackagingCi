@@ -131,12 +131,13 @@ failure that would otherwise be green twice over.
 They also publish to three different places, and the last two are why this
 directory holds a credential at all:
 
-* **the bottles go to the site**, beside the twelve package lines and under the
-  same `GITHUB_TOKEN` the rest of the publish job uses, because that address is
-  the repository the whole publication lives in. `publish-brew.sh` stages every
-  bottle the manifest names and writes the address into the formula in one step,
-  so the URL and the files it names cannot come from two different opinions. The
-  formula a tap should carry is published beside them as `brew/qmdmm.rb`.
+* **the bottles go to the site**, beside the package rows the other lines
+  publish and under the same `GITHUB_TOKEN` the rest of the publish job uses,
+  because that address is the repository the whole publication lives in.
+  `publish-brew.sh` stages every bottle the manifest names and writes the
+  address into the formula in one step, so the URL and the files it names cannot
+  come from two different opinions. The formula a tap should carry is published
+  beside them as `brew/qmdmm.rb`.
 * **that formula goes into the tap**, because a bottle no formula points at has
   not been published: the address a user's `brew install` reads is the one in
   `QMdmm/homebrew-qmdmm`. `publish-tap.sh` fetches the formula back off the site
@@ -168,21 +169,21 @@ unconditionally — it cannot be told not to, and it dies without a key — so
 `ci/pack-apk.sh` already finishes with a signed `APKINDEX.tar.gz` beside signed
 packages. What stage A produced IS what gets published, which is why the
 `publish` job waits on all three of the Alpine rows — `pack-apk` *and* both
-verify jobs — while it waits only on `sign` for the other seven lines: stages B
-and C reach `publish` by way of the signing stage, which collects them, and this
-line has no stage S for anything to collect. On this line the first stop after
-packing is the published repository. A repository, not a `foo.db` or a
-`dists/`: apk appends `<arch>/APKINDEX.tar.gz` to whatever address a consumer
-names, so the site's `alpine/<version>/` holds the architecture directory and
-nothing else, and the MANIFEST stage A writes alongside it is dropped rather
-than published — it is this harness's bookkeeping and not a file any apk asks a
-repository for.
+verify jobs — while for the other OpenPGP lines it waits on `sign` alone:
+stages B and C reach `publish` by way of the signing stage, which collects
+them, and this line has no stage S for anything to collect. On this line the
+first stop after packing is the published repository. A repository, not a
+`foo.db` or a `dists/`: apk appends `<arch>/APKINDEX.tar.gz` to whatever
+address a consumer names, so the site's `alpine/<version>/` holds the
+architecture directory and nothing else, and the MANIFEST stage A writes
+alongside it is dropped rather than published — it is this harness's
+bookkeeping and not a file any apk asks a repository for.
 
 **Its signing key comes out of an environment.** `environment:` is a job-level
-key in `release.yml`, so a row that needs one cannot share a job with the twelve
-rows that must not have one. Those are deliberately environment-free, and
-keeping them that way is what makes "a packaging line cannot see a signing
-secret" a property of the layout rather than a property of everybody's care.
+key in `release.yml`, so a row that needs one cannot share a job with the rows
+that must not have one. Those are deliberately environment-free, and keeping
+them that way is what makes "a packaging line cannot see a signing secret" a
+property of the layout rather than a property of everybody's care.
 
 Two keys, and they are different files rather than two names for one:
 
@@ -276,8 +277,8 @@ reasoned about rather than read under the runner's engine.
   `mkkeyring-deb.sh` and `mkkeyring-pac.sh` carry the full argument at their top.
 * **`genesis-alpine-key.sh`**, the script that mints the Alpine release key and
   says where its name has to agree. It is the step a rotation starts from on
-  that line, and a rotation there is not the same shape as on the other seven:
-  there are no subkeys and no revocation, so it is a new name plus every
+  that line, and a rotation there is not the same shape as on the other OpenPGP
+  lines: there are no subkeys and no revocation, so it is a new name plus every
   consumer deleting the old file by hand. It is in the lab with
   `rotate-line-local.sh` because both are on the path a line takes *after* a
   leak rather than on the path to a release.

@@ -294,7 +294,7 @@ jobs:
   # the reason is the key. A release is signed by the RELEASE key, whose private
   # half is the `alpine` environment's SIGNING_KEY. `environment:` is a
   # job-level key in this file, so a row that needs one cannot share a job with
-  # rows that must not have one - and the twelve rows above are deliberately
+  # rows that must not have one - and `pack`'s rows above are deliberately
   # environment-free. Keeping them that way is what makes "a packaging line
   # cannot see a signing secret" a property of the layout instead of a property
   # of everybody's care.
@@ -820,7 +820,7 @@ jobs:
   # lines: a hard-coded list is what silently drops every artifact the day the
   # naming changes.
   #
-  # It waits on `sign` for the seven OpenPGP lines and on all three Alpine rows
+  # It waits on `sign` for the OpenPGP lines and on all three Alpine rows
   # directly, and the asymmetry is the point rather than an oversight: `sign` is
   # where the other lines' verify stages are collected - a red stage B or C
   # there stops the signing stage, and this job with it - while the Alpine line
@@ -828,7 +828,7 @@ jobs:
   # this job assembles the published repository out of) or its stages B and C to
   # here. "Nothing is published that has not been through the stages its line
   # has" is what these dependencies say, and it should say it about every line
-  # rather than about seven of them.
+  # rather than about the ones `sign` happens to carry.
   #
   # The Homebrew line comes in here too, and it is the one publication that is
   # not a directory of packages: what a consumer of that line configures is a
@@ -1029,7 +1029,7 @@ jobs:
           # keep answering with the previous deploy for a while afterwards.
           # Waiting once here is cheaper and more honest than making each trust
           # cell wait on its own: a stubborn CDN then fails one job with a clear
-          # message instead of twelve.
+          # message instead of one job per trust cell.
           for i in $(seq 1 120); do
             raw=$(curl -fsSL --max-time 15 \
                         -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \

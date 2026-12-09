@@ -21,7 +21,7 @@
 # failure a pour reports as "no bottle for this tag" rather than as an error.
 #
 # Why an address on the site rather than a release asset: this is the same
-# publication the other twelve lines go through - one address, served by the
+# publication the other lines go through - one address, served by the
 # same branch, documented in one place - and it needs no credential beyond the
 # `GITHUB_TOKEN` the publish job already holds, because the site belongs to the
 # repository the job runs in. A bottle is at most a few hundred kilobytes, so

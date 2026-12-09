@@ -296,11 +296,11 @@ repository settings hold the private half of each.
   variable carrying it is an expression on the matrix row, so the other three
   lines get an empty value.
 * the `SIGNING_KEY` secret in the **`alpine` environment** — the release key's
-  private half, under the same secret name the other seven lines use, so that a
-  job reads `secrets.SIGNING_KEY` and the environment it declares is what picks
-  the line. The daily workflow declares no environment, so it cannot read this
-  one; that boundary, rather than a promise, is what keeps day-to-day signing off
-  the release key.
+  private half, under the same secret name the other OpenPGP lines use, so that
+  a job reads `secrets.SIGNING_KEY` and the environment it declares is what
+  picks the line. The daily workflow declares no environment, so it cannot read
+  this one; that boundary, rather than a promise, is what keeps day-to-day
+  signing off the release key.
 
 The two file names have to agree: abuild derives each signature's file name from
 the private key's own file name and apk resolves that name in `/etc/apk/keys`, so

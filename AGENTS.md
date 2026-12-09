@@ -170,7 +170,7 @@ Two publishing behaviours are deliberate and should not be "improved":
   asserts the served key files against, so adding a line's key means adding its
   row there in the same change. The root's private half is in no environment, in
   no secret and in no file here; `keys/qmdmm-root.gpg` is the public half only.
-- **Never put a private key anywhere but a secret.** The seven OpenPGP lines read
+- **Never put a private key anywhere but a secret.** The OpenPGP lines read
   `secrets.SIGNING_KEY` from an environment of their own; the Alpine daily key
   comes from the repository-level `PACKAGER_PRIVKEY`; the Alpine release key from
   the `alpine` environment's `SIGNING_KEY` - the same secret name as the other
