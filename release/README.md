@@ -12,10 +12,10 @@ which is the whole reason the merge stage exists.
 
 Eight lines are published. Seven of them are OpenPGP lines — debian, ubuntu,
 fedora, rocky, alma, arch and manjaro — and their twelve rows are the matrices of
-the three stages above. Alpine is a job group of its own with five rows, and the
-two macOS faces are a third. Every line's shape is different enough to need its
-own section below; what they share is that a consumer's position is what gets
-asserted, in a clean container, with no secret in reach.
+the three stages above. Alpine is a job group of its own, a row per release it
+serves, and the two macOS faces are a third. Every line's shape is different
+enough to need its own section below; what they share is that a consumer's
+position is what gets asserted, in a clean container, with no secret in reach.
 
 ## Where this came from
 

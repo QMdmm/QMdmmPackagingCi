@@ -287,8 +287,8 @@ repository settings hold the private half of each.
   the index inside it and there is no signing stage for the line, and the key a
   consumer installs is staged from this file at `keys/alpine/`. So the daily key
   above signs the daily build and nothing else, and this is the one a consumer
-  ends up holding. `release/README.md` has the shape of that line — the five
-  Alpine releases, the job group of its own, and the consumer cell that installs
+  ends up holding. `release/README.md` has the shape of that line — the releases
+  it publishes for, the job group of its own, and the consumer cell that installs
   with this key and then shows the daily key is refused in its place.
 * the `PACKAGER_PRIVKEY` secret, at repository level — the daily key's private
   half, written to `~builder/.abuild/qmdmm-daily-6abe0b34.rsa` in stage A, and
