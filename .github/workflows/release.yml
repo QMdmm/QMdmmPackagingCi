@@ -637,23 +637,25 @@ jobs:
           MACOS_FACE: brew
         run: ci/runtime-verify-macos.sh
 
-  # Two rows, one per architecture, and this is the only place the image's
-  # x86_64 slice can be run at all: a universal image carries both slices but a
-  # machine starts one of them, so on an arm64 runner it is the arm64 slice,
-  # and the x86_64 slice's first real execution has to happen on Intel
-  # hardware. Rosetta would not answer the same question - a translated run
-  # says something about Rosetta rather than about what an Intel user gets. The
-  # producing job stays single and deliberately: one universal .dmg is built
-  # once and both rows verify that same artifact, so what the matrix spreads is
-  # the machine, not the build.
+  # This stage's rows are machines and not builds: a universal image carries
+  # both slices but a machine starts one of them, so what a row reads is the
+  # slice its hardware is. Rosetta would not answer the same question - a
+  # translated run says something about Rosetta rather than about what a user
+  # gets. The producing job stays single and deliberately: one universal .dmg
+  # is built once and each row verifies that same artifact.
   #
-  # `macos-26-intel` and not `macos-15-intel`, because the image's lowest
-  # supported macOS is whatever `pack-macos` built on - the floor of the Qt
-  # inside it, which ci/pack-macos.sh reads rather than assumes - and the
-  # bundle declares that floor in the two places a loader and the Finder look.
-  # An older runner would produce a dyld error rather than a reading, which is
-  # why ci/runtime-macos.sh reports the bundle's own floor as well as the slice
-  # it actually started.
+  # The x86_64 row that used to sit here was retired on 2026-12-13, for the
+  # same reason as on the daily line, though it is the release line that gives
+  # that reason its full weight: this was the only place the image's x86_64
+  # slice ever ran. The machine it needs is no longer worth the run - Homebrew
+  # builds no bottles for that configuration, so most of the row's time went
+  # into building coreutils and its dependencies from source - and the consumer
+  # project had already dropped its own Intel row.
+  #
+  # What the release line loses with it is one reading and not the product:
+  # `pack-macos` still builds a universal image and still asserts both slices,
+  # so the x86_64 slice ships and is checked; from here on nothing actually
+  # runs it.
   verify-runtime-macos:
     name: "B runtime (macos-${{ matrix.mac.arch }})"
     needs: [pack-macos]
@@ -665,8 +667,6 @@ jobs:
         mac:
           - arch: arm64
             runner: macos-latest
-          - arch: x86_64
-            runner: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - name: Download packages
@@ -683,9 +683,9 @@ jobs:
       # Info.plist and are only exercised by a copy that moved.
       #
       # MACOS_ARCH is the row's premise, handed to the script so it can assert
-      # it rather than assume it: a row labelled x86_64 that landed on an arm64
-      # machine would start the other slice and be a duplicate of its neighbour
-      # wearing a different name.
+      # it rather than assume it: a row that landed on a machine of the other
+      # architecture would start that machine's slice and be a reading about
+      # hardware this row never claimed.
       - name: Mount the image and copy the application
         env:
           MACOS_ARCH: ${{ matrix.mac.arch }}

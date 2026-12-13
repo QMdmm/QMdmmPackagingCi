@@ -480,22 +480,27 @@ Three scripts, two of them this line's own:
   exit status that stopped meaning "the match ended", a waiting window that moved
   — are only visible once a match really runs.
 
-Stage B is the one place the two architectures part company, and it is a matrix
-of two rows: `macos-latest` for arm64 and `macos-26-intel` for x86_64. A
-universal image is not the same thing as a universal *reading* — a machine starts
-one slice, so the x86_64 slice only ever runs on Intel hardware, and Rosetta
-would answer a different question (what a translator makes of it) rather than the
-one an Intel user asks. Stage A stays a single job on purpose: one universal
-`.dmg` is built once, and both rows verify that same artifact.
+Stage B is the one place the two architectures part company, and it runs where a
+slice can actually start: a universal image is not the same thing as a universal
+*reading* — a machine starts one slice, and Rosetta would answer a different
+question (what a translator makes of it) than the one a user's machine answers.
+Stage A stays a single job on purpose: one universal `.dmg` is built once, and
+the row verifies that same artifact.
 
-The Intel row is `macos-26-intel` rather than the older `macos-15-intel`. It was
-chosen when this harness was believed to declare the building machine's macOS as
-its floor; that belief has since been measured and is wrong — on a real Intel Mac
-running 15.8, the image's own criteria all pass — so the row is not forced by the
-artifact. It is kept where it is. Both rows report the bundle's own `minos` in the
-summary, next to the architecture the machine actually is — `ci/runtime-macos.sh`
-asserts the second one, because a row that landed on the wrong architecture would
-silently run the other slice and duplicate its neighbour.
+An `x86_64` row used to sit beside the arm64 one, on Intel hardware, and it was
+retired on 2026-12-13. Not because it had stopped reading anything — it was the
+only place the `x86_64` slice ever ran — but because the machine it needs is no
+longer worth the run: Homebrew builds no bottles for that configuration, so most
+of the row's time went into building `coreutils` and its dependencies from
+source, and the QMdmm repository had already dropped its own Intel row. What the
+harness lost is one reading and not the product: `ci/pack-macos.sh` still builds
+a universal image and still asserts both slices, so the `x86_64` slice ships and
+is checked; nothing here runs it.
+
+The row reports the bundle's own `minos` in the summary, next to the architecture
+the machine actually is — `ci/runtime-macos.sh` asserts the second one, because a
+row that landed on the wrong architecture would silently run the other slice and
+be a reading about hardware it never claimed.
 
 ## The Windows line
 
