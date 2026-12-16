@@ -27,10 +27,9 @@ set -euxo pipefail
 # The row's own premise, first, because everything below reads differently
 # depending on the answer. `uname -m` is the machine and not the binary: a
 # universal image carries both slices, and which one starts is a property of the
-# hardware. On an Intel runner it is the x86_64 slice that runs, which is the
-# whole reason this stage has a row there - and a row that landed on the wrong
-# architecture would start the other slice and be a duplicate of its neighbour
-# wearing a different name.
+# hardware. The row names the architecture it is meant to run on; a row that
+# landed on the other architecture would start the other slice, not the one it
+# claims to exercise.
 host_arch=$(uname -m)
 arch=${MACOS_ARCH:?MACOS_ARCH must name the architecture this row is about}
 if [ "$host_arch" != "$arch" ]; then
@@ -40,12 +39,14 @@ fi
 echo "this machine is $host_arch, which is the architecture this row is about"
 
 # Homebrew's prefix is not one path: it is /opt/homebrew on Apple Silicon and
-# /usr/local on Intel, and this stage now runs on both. A check written against
-# the arm64 prefix alone would pass on every Intel row with nothing behind it -
-# the directory it names does not exist there, and `ls` of a missing directory
-# reads as "no Qt". The count below is what keeps that from being silent: at
-# least one prefix has to exist for the assertion to have looked anywhere at
-# all, and this runner has coreutils from Homebrew by the time this runs.
+# /usr/local on Intel. The loop below checks both, since the prefix follows the
+# architecture of the machine the row lands on. A check written against the
+# arm64 prefix alone would pass on a machine whose Homebrew lives under
+# /usr/local with nothing behind it - the directory it names does not exist
+# there, and `ls` of a missing directory reads as "no Qt". The count below is
+# what keeps that from being silent: at least one prefix has to exist for the
+# assertion to have looked anywhere at all, and this runner has coreutils from
+# Homebrew by the time this runs.
 checked=0
 for prefix in /opt/homebrew /usr/local; do
   [ -d "$prefix/opt" ] || continue
