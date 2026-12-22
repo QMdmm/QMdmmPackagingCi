@@ -559,13 +559,16 @@ fix in it.
 Daily, on a schedule: the whole suite re-runs against `main` and `Release` — the
 container lines, the macOS jobs and the Windows job — so a packaging regression
 surfaces within a day rather than at the next release. The
-`cron` field reads `0 16 * * *`, but the field is not when the runs start:
+`cron` field reads `0 15 * * *`, but the field is not when the runs start:
 GitHub's scheduler has no timezone setting and launches scheduled runs hours
 after the trigger it was given. That lateness is stable per cron value but not
-derivable from it (four runs measured: 3h20m to 5h41m late), so the field is
-treated as a dial that gets nudged when the drift shifts, not as a promise of a
-clock time. The four runs are recorded in the note on the schedule in the
-workflow.
+derivable from it (four runs measured: 3h20m to 5h41m late), and later runs
+swung by many hours in both directions — wider than the one-hour step of the
+field — so nudging it on recent readings chases noise. The field is pinned at
+`0 15` and not moved again: the lateness is recorded as each scheduled run
+lands instead, and the field is revisited after a further two weeks of
+readings. It is not a promise of a clock time. The four runs are recorded in
+the note on the schedule in the workflow.
 
 A scheduled run has no inputs at all, so the ref and the build type come from
 the `REQUESTED_REF` / `QMDMM_BUILD_TYPE` defaults in `env` — which is also why

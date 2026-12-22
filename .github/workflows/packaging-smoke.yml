@@ -68,8 +68,8 @@ name: Packaging smoke
 #
 # It runs on a schedule as well as on demand: every day the suite re-verifies
 # whatever `main` has become, so a packaging regression is caught within a day
-# instead of at the next release. The cron field is a dial, not a promise of a
-# clock time - see the note on the schedule below.
+# instead of at the next release. The cron field is pinned and is not a promise
+# of a clock time - see the note on the schedule below.
 #
 # The packages are installed from a local repository built out of the artifacts
 # rather than by file path: that is the only way the declared inter-component
@@ -133,8 +133,8 @@ on:
   schedule:
     # GitHub's cron scheduler has no timezone setting and always reads UTC, so
     # the field is written as a UTC time: the run should land at 08:00 UTC+8
-    # (00:00 UTC), and the field currently sits eight hours earlier to offset the
-    # lateness described below.
+    # (00:00 UTC), and the field sits nine hours earlier, pinned there and not
+    # moved again (see below).
     # Scheduled runs have no inputs at all, which is what the REQUESTED_REF /
     # QMDMM_BUILD_TYPE defaults below exist for.
     #
@@ -158,10 +158,13 @@ on:
     # enabled, workflow active, default branch main, public, not a fork). The
     # offset turns out to hang off the cron value: moving the trigger earlier
     # moved the landing time ~2h15m earlier, and two runs on the same value
-    # landed 5m48s apart. The field is therefore a dial - if runs keep drifting
-    # later, move it an hour earlier to compensate - and not a promise of a
-    # clock time. No further field experiments are being run.
-    - cron: '0 16 * * *'
+    # landed 5m48s apart. Later runs swung by many hours in both directions,
+    # wider than the one-hour step of the field, so nudging it on recent
+    # readings chases noise. The field is pinned at `0 15` and not moved again:
+    # the lateness is recorded as each scheduled run lands instead, and the
+    # field is revisited after a further two weeks of readings. It is not a
+    # promise of a clock time, and no further field experiments are being run.
+    - cron: '0 15 * * *'
 
 permissions:
   contents: read
