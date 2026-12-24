@@ -42,10 +42,11 @@ on:
         type: string
   schedule:
     # Daily, so a Qt incompatibility surfaces within a day instead of at the next
-    # release. As in packaging-smoke.yml, the cron field is a dial rather than a
-    # promise of a clock time: GitHub's scheduler has no timezone setting and
-    # starts scheduled runs hours after the value it was given. The two files are
-    # scheduled independently - the drift measured there does not transfer here.
+    # release. The cron field is not a promise of a clock time: GitHub's
+    # scheduler has no timezone setting and starts scheduled runs hours after the
+    # value it was given. This file declares its own schedule and is scheduled
+    # independently of packaging-smoke.yml, so the lateness measured there does
+    # not transfer here.
     - cron: '0 0 * * *'
 
 permissions:
